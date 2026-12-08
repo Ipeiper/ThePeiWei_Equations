@@ -65,6 +65,18 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
     IRT(1)=IRI;
     ART(1)=ARI;
 
+    %Initial Distance Assignments
+    DistCC = DistCC_init;
+    DistCI = DistCI_init;
+    DistCA = DistCA_init;
+    DistIC = DistIC_init;
+    DistII = DistII_init;
+    DistIA = DistIA_init;
+    DistAC = DistAC_init;
+    DistAI = DistAI_init;
+    DistAA = DistAA_init;
+    
+
     %The change (Derivative with respect to Time) in a unit (Cavalry,
     %Infantry, Artillery) for the color (Blue, Red)
     %Should only ever be negative
@@ -104,7 +116,7 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Cavalry losses by Red Cavalry
         if (distCC <= CRAtkRange)
             %melee
-            DTCB = DTCB - CRAtkC*cavRed;
+            DTCB = DTCB - CRAtkC*cavRed*StepLength;
         else
             %Ranged
             DTCB = DTCB - 0;
@@ -112,18 +124,18 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Cavalry losses by Red Infantry
         if (distCI<= IRAtkRange)
             %Melee
-            DTCB = DTCB - IRAtkC*infRed;
+            DTCB = DTCB - IRAtkC*infRed*StepLength;
         else
             %Ranged
-            DTCB = DTCB - IRAtkC*infRed*IRAtkEqu;
+            DTCB = DTCB - IRAtkC*infRed*IRAtkEqu*StepLength;
         end
         %Blue Cavalry losses by Red Artillery
         if (distCA<= ARAtkRange)
             %close range
-            DTCB = DTCB - ARAtkC*artRed;
+            DTCB = DTCB - ARAtkC*artRed*StepLength;
         else
             %Ranged
-            DTCB = DTCB - ARAtkC*artRed*ARAtkEqu;
+            DTCB = DTCB - ARAtkC*artRed*ARAtkEqu*StepLength;
         end
 
         %Blue Infantry
@@ -131,7 +143,7 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Infantry losses by Red Cavalry
         if (distIC <= CRAtkRange)
             %melee
-            DTIB = DTIB - CRAtkI*cavRed;
+            DTIB = DTIB - CRAtkI*cavRed*StepLength;
         else
             %Ranged
             DTIB = DTIB - 0;
@@ -139,18 +151,18 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Infantry losses by Red Infantry
         if (distII<= IRAtkRange)
             %Melee
-            DTIB = DTIB - IRAtkI*infRed;
+            DTIB = DTIB - IRAtkI*infRed*StepLength;
         else
             %Ranged
-            DTIB = DTIB - IRAtkI*infRed*IRAtkEqu;
+            DTIB = DTIB - IRAtkI*infRed*IRAtkEqu*StepLength;
         end
         %Blue Infantry losses by Red Artillery
         if (distIA<= ARAtkRange)
             %close range
-            DTIB = DTIB - ARAtkI*artRed;
+            DTIB = DTIB - ARAtkI*artRed*StepLength;
         else
             %Ranged
-            DTIB = DTIB - ARAtkI*artRed*ARAtkEqu;
+            DTIB = DTIB - ARAtkI*artRed*ARAtkEqu*StepLength;
         end
 
         %Blue Artillery
@@ -158,7 +170,7 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Artillery losses by Red Cavalry
         if (distAC <= CRAtkRange)
             %melee
-            DTAB = DTAB - CRAtkA*cavRed;
+            DTAB = DTAB - CRAtkA*cavRed*StepLength;
         else
             %Ranged
             DTAB = DTAB - 0;
@@ -166,19 +178,105 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         %Blue Artillery losses by Red Infantry
         if (distAI<= IRAtkRange)
             %Melee
-            DTAB = DTAB - IRAtkA*infRed;
+            DTAB = DTAB - IRAtkA*infRed*StepLength;
         else
             %Ranged
-            DTAB = DTAB - IRAtkA*infRed*IRAtkEqu;
+            DTAB = DTAB - IRAtkA*infRed*IRAtkEqu*StepLength;
         end
         %Blue Artillery losses by Red Artillery
         if (distAA<= ARAtkRange)
             %close range
-            DTAB = DTAB - ARAtkA*artRed;
+            DTAB = DTAB - ARAtkA*artRed*StepLength;
         else
             %Ranged
-            DTAB = DTAB - ARAtkA*artRed*ARAtkEqu;
+            DTAB = DTAB - ARAtkA*artRed*ARAtkEqu*StepLength;
+        end 
+
+        %
+        %Red Troops
+        %
+
+        %Red Cavalry
+
+        %Red Cavalry losses by Blue Cavalry
+        if (distCC <= CBAtkRange)
+            %melee
+            DTCR = DTCR - CBAtkC*cavBlue*StepLength;
+        else
+            %Ranged
+            DTCR = DTCR - 0;
+        end
+        %Red Cavalry losses by Blue Infantry
+        if (distIC<= IBAtkRange)
+            %Melee
+            DTCR = DTCR - IBAtkC*infBlue*StepLength;
+        else
+            %Ranged
+            DTCR = DTCR - IBAtkC*infBlue*IBAtkEqu*StepLength;
+        end
+        %Red Cavalry losses by Blue Artillery
+        if (distAC<= ABAtkRange)
+            %close range
+            DTCR = DTCR - ABAtkC*artBlue*StepLength;
+        else
+            %Ranged
+            DTCR = DTCR - ABAtkC*artBlue*ABAtkEqu*StepLength;
+        end
+
+        %Red Infantry
+
+        %Red Infantry losses by Blue Cavalry
+        if (distCI <= CBAtkRange)
+            %melee
+            DTIR = DTIR - CBAtkI*cavBlue*StepLength;
+        else
+            %Ranged
+            DTIR = DTIR - 0;
+        end
+        %Red Infantry losses by Blue Infantry
+        if (distII<= IBAtkRange)
+            %Melee
+            DTIR = DTIR - IBAtkI*infBlue*StepLength;
+        else
+            %Ranged
+            DTIR = DTIR - IBAtkI*infBlue*IBAtkEqu*StepLength;
+        end
+        %Red Infantry losses by Blue Artillery
+        if (distAI<= ABAtkRange)
+            %close range
+            DTIR = DTIR - ABAtkI*artBlue*StepLength;
+        else
+            %Ranged
+            DTIR = DTIR - ABAtkI*artBlue*ABAtkEqu*StepLength;
+        end
+
+        %Red Artillery
+
+        %Red Artillery losses by Blue Cavalry
+        if (distCA <= CBAtkRange)
+            %melee
+            DTAR = DTAR - CBAtkA*cavBlue*StepLength;
+        else
+            %Ranged
+            DTAR = DTAR - 0;
+        end
+        %Red Artillery losses by Blue Infantry
+        if (distIA<= IRAtkRange)
+            %Melee
+            DTAR = DTAR - IBAtkA*infBlue*StepLength;
+        else
+            %Ranged
+            DTAR = DTAR - IBAtkA*infBlue*IBAtkEqu*StepLength;
+        end
+        %Red Artillery losses by Blue Artillery
+        if (distAA<= ABAtkRange)
+            %close range
+            DTAR = DTAR - ABAtkA*artBlue*StepLength;
+        else
+            %Ranged
+            DTAR = DTAR - ABAtkA*artBlue*ABAtkEqu*StepLength;
         end    
+
 
 
 
@@ -186,9 +284,13 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
         CBT(t) = CBT(t-1) + DTCB;
         IBT(t) = IBT(t-1) + DTIB;
         ABT(t) = ABT(t-1) + DTAB;
+        CRT(t) = CRT(t-1) + DTCR;
+        IRT(t) = IRT(t-1) + DTIR;
+        ART(t) = ART(t-1) + DTAR;
 
 
         %Change distance
+        
     end
 
 end
