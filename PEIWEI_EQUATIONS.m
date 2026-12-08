@@ -1,8 +1,76 @@
+%Parameters
+StepLength
+BattleLength
+CBI
+IBI
+ABI
+CRI
+IRI
+ARI
+distCC_init
+distCI_init
+distCA_init
+distIC_init
+distII_init
+distIA_init
+distAC_init
+distAI_init
+distAA_init
+CBSpeed
+IBSpeed
+ABSpeed
+CBAtkRange
+IBAtkRange
+ABAtkRange
+CBAtkC
+CBAtkI
+CBAtkA
+IBAtkC
+IBAtkI
+IBAtkA
+ABAtkC
+ABAtkI
+ABAtkA
+IBAtkEqu
+ABAtkEqu
+CBTarEqu
+IBTarEqu
+ABTarEqu
+%Red
+CRSpeed
+IRSpeed
+ARSpeed
+CRAtkRange
+IRAtkRange
+ARAtkRange
+CRAtkC
+CRAtkI
+CRAtkA
+IRAtkC
+IRAtkI
+IRAtkA
+ARAtkC
+ARAtkI
+ARAtkA
+IRAtkEqu
+ARAtkEqu
+CRTarEqu
+IRTarEqu
+ARTarEqu
 
 
 
 
 
+%
+%
+%
+%
+%Function
+%
+%
+%
+%
 
 function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
     CBI,IBI,ABI,CRI,IRI,ARI, ...
