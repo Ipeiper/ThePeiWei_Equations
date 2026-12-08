@@ -290,7 +290,15 @@ function [CBT,IBT,ABT,CRT,IRT,ART] = simBattle(StepLength,BattleLength, ...
 
 
         %Change distance
-        
+        DistCC = DistCC - CBSpeed*StepLength - CRSpeed*StepLength;
+        DistCI = DistCI - CBSpeed*StepLength - IRSpeed*StepLength;
+        DistCA = DistCA - CBSpeed*StepLength - ARSpeed*StepLength;
+        DistIC = DistIC - IBSpeed*StepLength - CRSpeed*StepLength;
+        DistII = DistII - IBSpeed*StepLength - IRSpeed*StepLength;
+        DistIA = DistIA - IBSpeed*StepLength - ARSpeed*StepLength;
+        DistAC = DistAC - ABSpeed*StepLength - CRSpeed*StepLength;
+        DistAI = DistAI - ABSpeed*StepLength - IRSpeed*StepLength;
+        DistAA = DistAA - ABSpeed*StepLength - ARSpeed*StepLength;
     end
 
 end
