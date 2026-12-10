@@ -27,7 +27,7 @@ ABSpeed=
 %long range attack.
 CBAtkRange=
 IBAtkRange=
-ABAtkRange=
+ABAtkRange=365.76;
 %This is attack of a certain unit against the enemy unit of that type. for
 %example, cavalry might be better against artillery than other infantry.
 CBAtkC=
@@ -41,7 +41,7 @@ ABAtkI=
 ABAtkA=
 %ranged attack effectiveness equations, these are annonymous functions that
 %take in distance
-IBAtkEqu=
+IBAtkEqu= @(dist)
 ABAtkEqu=
 %The melee attack effectiveness of the infantry and artillery
 IBMAtk=
@@ -59,7 +59,7 @@ IRSpeed=
 ARSpeed=
 CRAtkRange=
 IRAtkRange=
-ARAtkRange=
+ARAtkRange=365.76;
 CRAtkC=
 CRAtkI=
 CRAtkA=
