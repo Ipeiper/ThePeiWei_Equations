@@ -25,7 +25,7 @@ distAA_init=700;
 %Speed in battle in meters per second
 CBSpeed=1.36111;
 IBSpeed=0.852593333;
-ABSpeed=
+ABSpeed=0.852593333/3
 %Atk range in meters, this is where units transition from close range to
 %long range attack.
 CBAtkRange=
@@ -45,7 +45,7 @@ ABAtkA=
 %ranged attack effectiveness equations, these are annonymous functions that
 %take in distance
 IBAtkEqu= @(dist)
-ABAtkEqu=
+ABAtkEqu= 900;
 %The melee attack effectiveness of the infantry and artillery
 IBMAtk=
 ABMAtkEqu=
@@ -59,7 +59,7 @@ ABTarEqu=
 
 CRSpeed=1.36111;
 IRSpeed=0.9525;
-ARSpeed=
+ARSpeed= 0.9525/2;
 CRAtkRange=
 IRAtkRange=
 ARAtkRange=365.76;
@@ -73,7 +73,7 @@ ARAtkC=
 ARAtkI=
 ARAtkA=
 IRAtkEqu=
-ARAtkEqu=
+ARAtkEqu=800;
 %The melee attack effectiveness of the infantry and artillery
 IBMAtk=
 ABMAtkEqu=

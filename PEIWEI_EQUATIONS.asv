@@ -13,24 +13,24 @@ ABI= 250;
 CRI=6475;
 IRI=16000;
 ARI=160;
-distCC_init=
-distCI_init=
-distCA_init=
-distIC_init=
-distII_init=1500
-distIA_init=
-distAC_init=
-distAI_init=
-distAA_init=
+distCC_init=2000;
+distCI_init=1600;
+distCA_init=1500;
+distIC_init=1700;
+distII_init=1500;
+distIA_init=1500;
+distAC_init=1300;
+distAI_init=1000;
+distAA_init=700;
 %Speed in battle in meters per second
 CBSpeed=1.36111;
-IBSpeed=
-ABSpeed=
+IBSpeed=0.852593333;
+ABSpeed=0.852593333/3
 %Atk range in meters, this is where units transition from close range to
 %long range attack.
 CBAtkRange=
 IBAtkRange=
-ABAtkRange=
+ABAtkRange=365.76;
 %This is attack of a certain unit against the enemy unit of that type. for
 %example, cavalry might be better against artillery than other infantry.
 CBAtkC=
@@ -44,8 +44,8 @@ ABAtkI=
 ABAtkA=
 %ranged attack effectiveness equations, these are annonymous functions that
 %take in distance
-IBAtkEqu=
-ABAtkEqu=
+IBAtkEqu= @(dist)
+ABAtkEqu= 
 %The melee attack effectiveness of the infantry and artillery
 IBMAtk=
 ABMAtkEqu=
@@ -58,11 +58,11 @@ ABTarEqu=
 %
 
 CRSpeed=1.36111;
-IRSpeed=
-ARSpeed=
+IRSpeed=0.9525;
+ARSpeed= 0.9525/2;
 CRAtkRange=
 IRAtkRange=
-ARAtkRange=
+ARAtkRange=365.76;
 CRAtkC=
 CRAtkI=
 CRAtkA=
