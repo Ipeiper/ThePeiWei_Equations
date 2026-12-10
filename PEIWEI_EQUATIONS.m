@@ -1,27 +1,30 @@
 %Parameters
 
 %This is the length of each step of the simulation in seconds
-StepLength=
+StepLength= 60;
 %This is how many steps one full run through of the simulation takes
-BattleLength=
-CBI=
-IBI=
-ABI=
-CRI=
-IRI=
-ARI=
-distCC_init=
-distCI_init=
-distCA_init=
-distIC_init=
-distII_init=
-distIA_init=
-distAC_init=
-distAI_init=
-distAA_init=
+BattleLength= 18000;
+%red is UK
+%blue is france
+%these numbers are for first half of the battle
+CBI= 14000;
+IBI= 48000;
+ABI= 250;
+CRI=6475;
+IRI=16000;
+ARI=160;
+distCC_init=2000;
+distCI_init=1600;
+distCA_init=1500;
+distIC_init=1700;
+distII_init=1500;
+distIA_init=1500;
+distAC_init=1300;
+distAI_init=1000;
+distAA_init=700;
 %Speed in battle in meters per second
 CBSpeed=1.36111;
-IBSpeed=
+IBSpeed=0.852593333;
 ABSpeed=
 %Atk range in meters, this is where units transition from close range to
 %long range attack.
@@ -55,7 +58,7 @@ ABTarEqu=
 %
 
 CRSpeed=1.36111;
-IRSpeed=
+IRSpeed=0.9525;
 ARSpeed=
 CRAtkRange=
 IRAtkRange=
