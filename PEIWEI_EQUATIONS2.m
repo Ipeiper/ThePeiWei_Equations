@@ -9,12 +9,12 @@ BattleLength= 18000/StepLength;   % 5 h; 18000 steps x 60 s was 300 h
 %these numbers are for first half of the battle
 
 % [C] fraction of each force engaged at once; calibrated to rough losses
-engagement= 0.0120;
+engagement= 0.0105;
 engagementSquare= 0.1;   % [A] attacked faces of a square fire at cavalry (line infantry uses engagement)
 % [A] guns bombarded steadily all afternoon, so far more were firing at once
 engagementCavB= 0.8;   % [S] ~9,000 of 11,000 French cavalry in the 16:00 charges
 engagementCavR= 0.4;   % [A] Household + Union brigades, ~40% of UK cavalry, made the charge
-engagementArt= 0.0775;   % retuned once overrun guns could be recovered
+engagementArt= 0.0681;   % retuned once overrun guns could be recovered
 % [S] Wellington held the reverse slope; Grand Battery static until ~18:00
 RED_DEFENSIVE= true;
 BLUE_ARTILLERY_FIXED= true;
@@ -51,7 +51,7 @@ ABAtkRange=500;              % [S] French canister 400-600 m
 %This is attack of a certain unit against the enemy unit of that type. for
 %example, cavalry might be better against artillery than other infantry.
 crew= 12;                    % [S] ~12 men/gun; converts men hit to guns lost
-visibility = 0.57;
+visibility = 0.486;
 CBAtkC= engagementCavB*6e-4;            % [A] per cavalryman per s
 CBAtkI= engagementCavB*1e-4;            % [S] squares held
 CBAtkA= engagementCavB*5e-6;            % [S] gunners fled to squares, guns kept
